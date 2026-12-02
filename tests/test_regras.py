@@ -221,3 +221,18 @@ def test_listar_tecnicos(tmp_path):
     pessoas.criar_tecnico("Beatriz Silva")
     tecnicos = pessoas.listar_tecnicos()
     assert [t.nome for t in pessoas.listar_tecnicos()] == ["Carlos Lima", "Beatriz Silva"]
+
+# ---- ----
+
+def test_fechado_dentro_do_prazo_nao_conta_como_atrasado():
+    s = Solicitante("Ana Souza", "ana@fatec.sp.gov.br", id=1)
+    inicio = datetime(2026, 11, 20, 8, 0)
+    chamado = Software("Titulo", "Descricao", s, aberto_em=inicio)
+    chamado.fechar("Reinstalado", agora=inicio + timedelta(hours=2))
+    assert not chamado.fora_do_prazo(agora=inicio + timedelta(days=30))
+
+def test_aberto_depois_do_sla_esta_atrasado():
+    s = Solicitante("Ana Souza", "ana@fatec.sp.gov.br", id=1)
+    inicio = datetime(2026, 11, 20, 8, 0)
+    chamado = Hardware("Titulo", "Descricao", s, aberto_em=inicio)
+    assert chamado.fora_do_prazo(agora=inicio + timedelta(hours=49))
