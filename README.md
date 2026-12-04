@@ -3,6 +3,11 @@
 Backend em FastAPI (POO, 4 camadas) para abrir, atribuir e fechar chamados de TI.
 Prova final · Programação Orientada a Objetos · FATEC Mogi das Cruzes.
 
+## Documento e Kanban
+
+- Documento (Google Docs): https://docs.google.com/document/d/1P8VrWoGhax08S4zx-zyhLADA5TQprBENeq7mw5zDGP8/edit
+- Kanban (GitHub Projects): https://github.com/users/eduardo3071/projects/1
+
 ## Como rodar
 
 ```bash
